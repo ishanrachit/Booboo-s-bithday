@@ -1,0 +1,146 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: black;
+  overflow: hidden;
+}
+
+/* ---------- SLIDES ---------- */
+.slide {
+  display: none;
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+}
+
+.slide.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* ---------- SLIDE 1 ---------- */
+#slide1 {
+  background: white;
+}
+
+#gift {
+  width: 300px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+#gift:hover {
+  transform: scale(1.05);
+}
+
+.hint {
+  margin-top: 20px;
+  color: #555;
+}
+
+/* ---------- SLIDE 2 (STAR WARS CRAWL) ---------- */
+#slide2 {
+  background: black;
+  overflow: hidden;
+  perspective: 800px;
+  color: #F3BA2B;
+}
+
+/* STARFIELD */
+.stars {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: 
+    radial-gradient(1px 1px at 10% 20%, white, transparent),
+    radial-gradient(1px 1px at 30% 80%, white, transparent),
+    radial-gradient(1px 1px at 70% 40%, white, transparent),
+    radial-gradient(1px 1px at 90% 60%, white, transparent),
+    radial-gradient(1px 1px at 50% 50%, white, transparent);
+  background-size: 200px 200px;
+  animation: starsMove 60s linear infinite;
+}
+
+/* CRAWL FRAME */
+.crawl-container {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  transform-origin: bottom center;
+}
+
+/* NAME */
+.name {
+  position: absolute;
+  top: 15%;
+  font-size: 200px;
+  text-align: center;
+  animation: nameShrink 7s ease forwards;
+}
+
+@keyframes nameShrink {
+  to {
+    transform: scale(0.45);
+    opacity: 0;
+  }
+}
+
+/* CRAWL TEXT */
+.crawl {
+  position: absolute;
+  bottom: -120%;
+  width: 60%;
+  text-align: center;
+  font-size: 30px;
+  line-height: 1.7;
+  transform: rotateX(25deg) translateZ(0);
+  animation: crawlMove 70s linear forwards;
+}
+
+@keyframes crawlMove {
+  from {
+    bottom: -120%;
+    transform: rotateX(25deg) translateZ(0);
+  }
+  to {
+    bottom: 140%;
+    transform: rotateX(25deg) translateZ(-800px);
+  }
+}
+
+/* ---------- SLIDE 3 ---------- */
+#slide3 {
+  background: black;
+  justify-content: center;
+  text-align: center;
+}
+
+.her-photo {
+  width: 320px;
+  max-width: 80vw;
+  border-radius: 20px;
+  box-shadow: 0 0 35px rgba(255,105,180,0.8);
+  margin-bottom: 30px;
+}
+
+.glow-text {
+  max-width: 90vw;
+  font-size: 34px;
+  color: pink;
+  line-height: 1.4;
+  text-shadow:
+    0 0 10px hotpink,
+    0 0 20px hotpink,
+    0 0 40px deeppink;
+}
+
